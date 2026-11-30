@@ -77,12 +77,23 @@ export function IdeaDialog() {
       }
       if (response.status === 429) {
         const minutes = Math.max(1, Math.ceil((payload?.retry_after_seconds ?? 60) / 60));
-        setSubmit({ phase: "error", message: `Limit zgłoszeń osiągnięty — spróbuj ponownie za ok. ${minutes} min.` });
+        setSubmit({
+          phase: "error",
+          message: `Limit zgłoszeń osiągnięty — spróbuj ponownie za ok. ${minutes} min.`,
+        });
         return;
       }
-      setSubmit({ phase: "error", message: "Nie udało się wysłać zgłoszenia. Treść została zachowana — spróbuj ponownie za chwilę." });
+      setSubmit({
+        phase: "error",
+        message:
+          "Nie udało się wysłać zgłoszenia. Treść została zachowana — spróbuj ponownie za chwilę.",
+      });
     } catch {
-      setSubmit({ phase: "error", message: "Nie udało się wysłać zgłoszenia. Treść została zachowana — spróbuj ponownie za chwilę." });
+      setSubmit({
+        phase: "error",
+        message:
+          "Nie udało się wysłać zgłoszenia. Treść została zachowana — spróbuj ponownie za chwilę.",
+      });
     }
   };
 
@@ -104,15 +115,19 @@ export function IdeaDialog() {
         ref={dialogRef}
         onClose={() => setOpen(false)}
         aria-label="Zgłoś pomysł"
-        className="backdrop:bg-black/60 open:flex open:justify-center open:items-start open:pt-[10vh] m-auto rounded-lg border border-border bg-card p-6 text-card-foreground shadow-lg w-[min(520px,calc(100vw-2rem))]"
+        className="m-auto w-[min(520px,calc(100vw-2rem))] rounded-lg border border-border bg-card p-6 text-card-foreground shadow-lg backdrop:bg-black/60 open:flex open:items-start open:justify-center open:pt-[10vh]"
       >
         <div className="w-full">
           <h2 className="text-lg font-semibold">Zgłoś pomysł</h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            Zauważyłeś coś, co można zrobić lepiej? Napisz — trafi to do listy pomysłów przy projekcie.
+            Zauważyłeś coś, co można zrobić lepiej? Napisz — trafi to do listy pomysłów przy
+            projekcie.
           </p>
           {success !== null ? (
-            <p className="mt-4 rounded-md border border-primary/40 bg-primary/10 px-3 py-2 text-sm" aria-live="polite">
+            <p
+              className="mt-4 rounded-md border border-primary/40 bg-primary/10 px-3 py-2 text-sm"
+              aria-live="polite"
+            >
               Dziękujemy! Pomysł zapisano jako zgłoszenie #{success}.
             </p>
           ) : (
@@ -127,7 +142,10 @@ export function IdeaDialog() {
                 aria-hidden="true"
                 className="hidden"
               />
-              <label htmlFor="idea-idea" className="mt-4 mb-1.5 block text-sm text-muted-foreground">
+              <label
+                htmlFor="idea-idea"
+                className="mb-1.5 mt-4 block text-sm text-muted-foreground"
+              >
                 Pomysł
               </label>
               <textarea
@@ -148,7 +166,10 @@ export function IdeaDialog() {
                   {idea.length}/{IDEA_MAX}
                 </span>
               </div>
-              <label htmlFor="idea-contact" className="mt-3 mb-1.5 block text-sm text-muted-foreground">
+              <label
+                htmlFor="idea-contact"
+                className="mb-1.5 mt-3 block text-sm text-muted-foreground"
+              >
                 Kontakt (opcjonalnie)
               </label>
               <input
@@ -162,8 +183,8 @@ export function IdeaDialog() {
                 className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
               />
               <p className="mt-3 text-xs text-muted-foreground">
-                Zgłoszenie trafia do repozytorium projektu. Nie dołączamy automatycznie żadnych danych — nie wpisuj
-                informacji poufnych.
+                Zgłoszenie trafia do repozytorium projektu. Nie dołączamy automatycznie żadnych
+                danych — nie wpisuj informacji poufnych.
               </p>
               <p className="mt-2 min-h-[1em] text-sm text-destructive" aria-live="polite">
                 {error ?? ""}
