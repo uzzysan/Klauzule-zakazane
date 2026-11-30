@@ -1,9 +1,9 @@
 // Konfiguracja sponsora projektu — maksymalnie jeden sponsor, bez rotacji.
 // null = pusty stan publiczny (zaproszenie „Zostań sponsorem”).
 // Po pozyskaniu sponsora ustaw obiekt:
-//   { name: "Nazwa sponsora", logo: "/sponsors/nazwa.svg", url: "https://…" }
-// Nazwa firmy jest też tekstem alternatywnym logo.
-export const SPONSOR: { name: string; logo: string; url: string } | null = null;
+//   { name: "Nazwa sponsora", logo: "/sponsors/nazwa.svg" }
+// Logo dostaje alt="", bo nazwa firmy jest wypisana obok w tym samym linku.
+export const SPONSOR: { name: string; logo: string } | null = null;
 
 /**
  * Karta sponsora w stopce: pod opisem FairPact (desktop),
@@ -15,22 +15,11 @@ export function SponsorCard() {
     <div className="rounded-md border bg-card p-4">
       <p className="eyebrow mb-2 font-sans">Sponsor projektu</p>
       {SPONSOR ? (
-        <a
-          href={SPONSOR.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors duration-base hover:text-primary"
-        >
+        <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={SPONSOR.logo}
-            alt={SPONSOR.name}
-            width={22}
-            height={22}
-            className="rounded-sm"
-          />
+          <img src={SPONSOR.logo} alt="" width={22} height={22} className="rounded-sm" />
           {SPONSOR.name}
-        </a>
+        </div>
       ) : (
         <p className="text-sm font-semibold text-foreground">Zostań sponsorem</p>
       )}
@@ -42,7 +31,9 @@ export function SponsorCard() {
           </span>
         </summary>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Projekt jest darmowy. Zostań sponsorem, aby wesprzeć jego rozwój.
+          {SPONSOR
+            ? `${SPONSOR.name} wspiera rozwój FairPact. Dziękujemy!`
+            : "Projekt jest darmowy. Zostań sponsorem, aby wesprzeć jego rozwój."}
         </p>
       </details>
     </div>
