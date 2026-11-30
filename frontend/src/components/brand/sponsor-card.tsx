@@ -22,7 +22,13 @@ export function SponsorCard() {
           className="inline-flex items-center gap-2 text-sm font-semibold text-foreground transition-colors duration-base hover:text-primary"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={SPONSOR.logo} alt={SPONSOR.name} width={22} height={22} className="rounded-sm" />
+          <img
+            src={SPONSOR.logo}
+            alt={SPONSOR.name}
+            width={22}
+            height={22}
+            className="rounded-sm"
+          />
           {SPONSOR.name}
         </a>
       ) : (
