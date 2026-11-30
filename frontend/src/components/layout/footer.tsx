@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Github, Heart, Mail } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
+import { SponsorCard } from "@/components/brand/sponsor-card";
 import { IdeaDialog } from "@/components/idea/idea-dialog";
 
 const linkClass =
@@ -21,6 +22,10 @@ export function Footer() {
               Bezpłatne narzędzie do analizy umów pod kątem klauzul niedozwolonych, oparte na
               orzeczeniach polskich sądów i rejestrze UOKiK.
             </p>
+            {/* Karta sponsora pod opisem — tylko desktop (na telefonie po kontakcie) */}
+            <div className="mt-6 hidden max-w-sm md:block">
+              <SponsorCard />
+            </div>
           </div>
 
           <nav aria-label="Stopka — nawigacja" className="md:col-span-2">
@@ -73,6 +78,10 @@ export function Footer() {
                 <IdeaDialog />
               </li>
             </ul>
+            {/* Karta sponsora po danych kontaktowych — tylko telefon */}
+            <div className="mt-6 md:hidden">
+              <SponsorCard />
+            </div>
           </div>
 
           <div className="md:col-span-3">
