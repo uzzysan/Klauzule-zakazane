@@ -93,7 +93,18 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
-          <p>&copy; {currentYear} Rafał Maculewicz. Wszelkie prawa zastrzeżone.</p>
+          <p>
+            &copy; {currentYear}{" "}
+            <a
+              href="https://sparkseed.eu/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors duration-base hover:text-foreground"
+            >
+              SparkSeed
+            </a>
+            . Wszelkie prawa zastrzeżone.
+          </p>
           <p>Narzędzie ma charakter informacyjny i nie stanowi porady prawnej.</p>
         </div>
       </div>
