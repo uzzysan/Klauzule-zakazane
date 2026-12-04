@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-type Props = { params: { id: string }; children: ReactNode };
-
-export function generateMetadata({ params }: Props): Metadata {
+export function generateMetadata(): Metadata {
   return {
     title: "Raport analizy umowy",
-    alternates: { canonical: `/analysis/${params.id}` },
+    robots: { index: false, follow: false },
   };
 }
 
-export default function AnalysisLayout({ children }: Props) {
+export default function AnalysisLayout({ children }: { children: ReactNode }) {
   return children;
 }
