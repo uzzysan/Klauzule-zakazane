@@ -94,6 +94,7 @@ export default function UploadPage() {
             // Get full analysis details
             const analysis = await api.getAnalysis(analysisId);
             setProcessingComplete(analysis);
+            window.umami?.track("Analyze document");
 
             // Navigate to results page
             router.push(`/analysis/${analysisId}`);
